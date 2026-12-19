@@ -1,0 +1,52 @@
+{
+  "format": "TFLite",
+  "weights": "float32",
+  "io_dtype": "float32",
+  "image_size": 320,
+  "ensemble_size": 5,
+  "size_bytes": 29874440,
+  "sha256": "1d3f51224fdbbf18de96b3e8ae19084659209484b15c8d8de77f3184349c8766",
+  "builtin_ops_only": true,
+  "parity_cases": 198,
+  "max_abs_error": {
+    "concepts": 6.020069122314453e-06,
+    "provisional": 2.682209014892578e-06,
+    "modality_probs": 4.410743713378906e-06,
+    "box": 7.152557373046875e-07
+  },
+  "max_abs_error_auto": {
+    "concepts": 6.020069122314453e-06,
+    "provisional": 2.682209014892578e-06,
+    "modality_probs": 4.410743713378906e-06,
+    "box": 7.152557373046875e-07
+  },
+  "max_box_coordinate_difference": 7.152557373046875e-07,
+  "provisional_argmax_agreement": 1.0,
+  "auto_argmax_agreement": 1.0,
+  "tolerance": 0.0001,
+  "runtime": "ai-edge-litert 2.3.0",
+  "platform": "development_linux_x86_64_cpu",
+  "raspberry_pi_tested": false,
+  "modalities": [
+    "acetic",
+    "saline",
+    "iodine",
+    "exam"
+  ],
+  "concept_group_order": [
+    "aceto",
+    "margin",
+    "vessels",
+    "iodine",
+    "tz",
+    "minor",
+    "major",
+    "invasion"
+  ],
+  "class_names": [
+    "正常/炎症",
+    "低级别病变（LSIL）",
+    "高级别病变（HSIL）",
+    "可疑浸润癌"
+  ]
+}

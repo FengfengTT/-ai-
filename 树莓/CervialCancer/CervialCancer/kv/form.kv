@@ -1,0 +1,330 @@
+#:import dp kivy.metrics.dp
+#:import WindowControls widgets.window_controls.WindowControls
+
+#:set BG_COLOR 0.96,0.98,1,1
+#:set CARD_BG 1,1,1,1
+#:set TEXT_COLOR 0.10,0.14,0.19,1
+#:set LINE_COLOR 0.78,0.86,0.94,1
+#:set BTN_COLOR 0.18,0.47,0.72,1
+
+
+<FormScreen>:
+
+    BoxLayout:
+        orientation: "vertical"
+        padding: [30, 20, 30, 20]
+        spacing: 16
+
+        # ===== 页面背景 =====
+
+        canvas.before:
+            Color:
+                rgba: BG_COLOR
+
+            Rectangle:
+                pos: self.pos
+                size: self.size
+
+
+        # ==================================================
+        # 标题
+        # ==================================================
+
+        BoxLayout:
+            orientation: "vertical"
+            size_hint_y: None
+            height: "56dp"
+            spacing: 6
+
+            Label:
+                text: "患者信息录入"
+                font_name: "CN"
+                font_size: "26sp"
+                bold: True
+
+                color: TEXT_COLOR
+
+                halign: "center"
+                valign: "middle"
+                text_size: self.size
+
+
+            Widget:
+                size_hint_y: None
+                height: "2dp"
+
+                canvas:
+                    Color:
+                        rgba: LINE_COLOR
+
+                    Rectangle:
+                        pos: self.pos
+                        size: self.size
+
+
+        # ==================================================
+        # 基本信息卡片
+        # ==================================================
+
+        BoxLayout:
+            orientation: "vertical"
+
+            padding: 16
+            spacing: 12
+
+            size_hint_y: None
+            height: self.minimum_height
+
+
+            canvas.before:
+
+                Color:
+                    rgba: CARD_BG
+
+                RoundedRectangle:
+                    radius: [12]
+                    pos: self.pos
+                    size: self.size
+
+
+                Color:
+                    rgba: LINE_COLOR
+
+                Line:
+                    rounded_rectangle:
+                        self.x, self.y, self.width, self.height, 12
+                    width: 1
+
+
+            # ------------------------------
+            # 姓名
+            # ------------------------------
+
+            TextInput:
+                id: name_input
+
+                font_name: "CN"
+                font_size: "16sp"
+
+                hint_text: "姓名"
+                hint_text_color: 0.45,0.50,0.56,1
+
+                size_hint_y: None
+                height: "44dp"
+
+                padding: [12, 8]
+
+                multiline: False
+
+                background_normal: ""
+                background_active: ""
+                background_color: 0.95,0.97,0.99,1
+
+                foreground_color: TEXT_COLOR
+                cursor_color: 0.18,0.47,0.72,1
+
+
+            # ------------------------------
+            # 年龄
+            # ------------------------------
+
+            TextInput:
+                id: age_input
+
+                font_name: "CN"
+                font_size: "16sp"
+
+                hint_text: "年龄"
+                hint_text_color: 0.45,0.50,0.56,1
+
+                input_filter: "int"
+
+                size_hint_y: None
+                height: "44dp"
+
+                padding: [12, 8]
+
+                multiline: False
+
+                background_normal: ""
+                background_active: ""
+                background_color: 0.95,0.97,0.99,1
+
+                foreground_color: TEXT_COLOR
+                cursor_color: 0.18,0.47,0.72,1
+
+
+            # ------------------------------
+            # 病例号
+            # ------------------------------
+
+            TextInput:
+                id: case_input
+
+                font_name: "CN"
+                font_size: "16sp"
+
+                hint_text: "病例号"
+                hint_text_color: 0.45,0.50,0.56,1
+
+                size_hint_y: None
+                height: "44dp"
+
+                padding: [12, 8]
+
+                multiline: False
+
+                background_normal: ""
+                background_active: ""
+                background_color: 0.95,0.97,0.99,1
+
+                foreground_color: TEXT_COLOR
+                cursor_color: 0.18,0.47,0.72,1
+
+
+        # ==================================================
+        # 症状选择
+        # ==================================================
+
+        BoxLayout:
+            orientation: "vertical"
+
+            padding: 16
+            spacing: 12
+
+            size_hint_y: None
+            height: self.minimum_height
+
+
+            canvas.before:
+
+                Color:
+                    rgba: CARD_BG
+
+                RoundedRectangle:
+                    radius: [12]
+                    pos: self.pos
+                    size: self.size
+
+
+                Color:
+                    rgba: LINE_COLOR
+
+                Line:
+                    rounded_rectangle:
+                        self.x, self.y, self.width, self.height, 12
+                    width: 1
+
+
+            # ------------------------------
+            # 标题
+            # ------------------------------
+
+            Label:
+                text: "适应症/检查原因"
+
+                font_name: "CN"
+                font_size: "18sp"
+                bold: True
+
+                color: TEXT_COLOR
+
+                halign: "left"
+                valign: "middle"
+                text_size: self.size
+
+                size_hint_y: None
+                height: "30dp"
+
+
+            # ------------------------------
+            # HPV
+            # ------------------------------
+
+            SelectRow:
+                id: row_HPV
+                text: "HPV检测阳性"
+
+
+            # ------------------------------
+            # TCT / LCT
+            # ------------------------------
+
+            SelectRow:
+                id: row_TCT
+                text: "TCT/LCT(宫颈细胞学)报告异常"
+
+
+            # ------------------------------
+            # 异常出血 / 可疑病灶
+            # ------------------------------
+
+            SelectRow:
+                id: row_bleeding
+                text: "肉眼可见的宫颈可疑病灶或异常出血"
+
+
+        # ==================================================
+        # 弹性空白区域
+        # ==================================================
+
+        Widget:
+
+
+        # ==================================================
+        # 底部操作栏
+        # ==================================================
+
+        BoxLayout:
+            size_hint_y: None
+            height: "54dp"
+
+
+            # 左侧按钮
+            Button:
+                text: "下一步（拍照）"
+
+                font_name: "CN"
+                font_size: "16sp"
+                bold: True
+
+                size_hint_x: None
+                size_hint_y: None
+
+                width: "150dp"
+                height: "46dp"
+
+                background_normal: ""
+                background_down: ""
+
+                background_color: BTN_COLOR
+
+                color: 1,1,1,1
+
+
+                # ------------------------------
+                # 按钮边框
+                # ------------------------------
+
+                canvas.after:
+
+                    Color:
+                        rgba: 0.13,0.37,0.58,1
+
+                    Line:
+                        rounded_rectangle:
+                            self.x, self.y, self.width, self.height, 8
+
+                        width: 1
+
+
+                on_press:
+                    root.submit()
+
+
+    # ==================================================
+    # 右上角窗口控制：缩小 / 全屏 / 退出
+    # ==================================================
+
+    WindowControls:
+

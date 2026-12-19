@@ -1,0 +1,543 @@
+#:kivy 2.3.0
+#:import dp kivy.metrics.dp
+#:import WindowControls widgets.window_controls.WindowControls
+
+<ResultScreen>:
+    BoxLayout:
+        orientation: "vertical"
+        padding: [dp(18), dp(12), dp(18), dp(14)]
+        spacing: dp(10)
+
+        canvas.before:
+            Color:
+                rgba: 0.95, 0.96, 0.97, 1
+            Rectangle:
+                pos: self.pos
+                size: self.size
+
+        # 顶部标题栏
+        BoxLayout:
+            size_hint_y: None
+            height: dp(54)
+            spacing: dp(8)
+
+            BoxLayout:
+                orientation: "horizontal"
+                spacing: dp(18)
+                size_hint_x: 0.80
+
+                Label:
+                    text: "患者信息"
+                    font_name: "CN"
+                    font_size: "20sp"
+                    bold: True
+                    color: 0.08, 0.10, 0.13, 1
+                    size_hint_x: None
+                    width: dp(100)
+                    halign: "left"
+                    valign: "middle"
+                    text_size: self.size
+
+                Label:
+                    id: patient_header_label
+                    text: "姓名：未填写    年龄：未填写    病例号：未填写"
+                    font_name: "CN"
+                    font_size: "16sp"
+                    color: 0.20, 0.23, 0.27, 1
+                    halign: "left"
+                    valign: "middle"
+                    text_size: self.size
+
+            AnchorLayout:
+                size_hint_x: None
+                width: dp(140)
+                anchor_x: "right"
+                anchor_y: "center"
+
+                WindowControls:
+                    size_hint: None, None
+                    size: dp(132), dp(40)
+
+        Widget:
+            size_hint_y: None
+            height: dp(1)
+            canvas:
+                Color:
+                    rgba: 0.78, 0.80, 0.83, 1
+                Rectangle:
+                    pos: self.pos
+                    size: self.size
+
+        # 主体区域
+        BoxLayout:
+            orientation: "horizontal"
+            spacing: dp(14)
+
+            # 左侧检测图像
+            BoxLayout:
+                orientation: "vertical"
+                size_hint_x: 0.56
+                padding: [dp(12), dp(12), dp(12), dp(12)]
+                spacing: dp(10)
+
+                canvas.before:
+                    Color:
+                        rgba: 1, 1, 1, 1
+                    RoundedRectangle:
+                        radius: [dp(9)]
+                        pos: self.pos
+                        size: self.size
+                    Color:
+                        rgba: 0.78, 0.80, 0.83, 1
+                    Line:
+                        rounded_rectangle: (self.x, self.y, self.width, self.height, dp(9))
+                        width: dp(1)
+
+                Label:
+                    text: "检测图像"
+                    font_name: "CN"
+                    font_size: "18sp"
+                    bold: True
+                    color: 0.10, 0.12, 0.15, 1
+                    size_hint_y: None
+                    height: dp(34)
+                    halign: "left"
+                    valign: "middle"
+                    text_size: self.size
+
+                BoxLayout:
+                    padding: [dp(5), dp(5), dp(5), dp(5)]
+                    canvas.before:
+                        Color:
+                            rgba: 0.93, 0.94, 0.95, 1
+                        RoundedRectangle:
+                            radius: [dp(6)]
+                            pos: self.pos
+                            size: self.size
+                        Color:
+                            rgba: 0.80, 0.82, 0.85, 1
+                        Line:
+                            rounded_rectangle: (self.x, self.y, self.width, self.height, dp(6))
+                            width: dp(1)
+
+                    Image:
+                        id: photo_img
+                        source: ""
+                        allow_stretch: True
+                        keep_ratio: True
+
+            # 右侧结果卡片列表
+            BoxLayout:
+                orientation: "vertical"
+                size_hint_x: 0.44
+                padding: [dp(9), dp(9), dp(9), dp(9)]
+
+                canvas.before:
+                    Color:
+                        rgba: 1, 1, 1, 1
+                    RoundedRectangle:
+                        radius: [dp(9)]
+                        pos: self.pos
+                        size: self.size
+                    Color:
+                        rgba: 0.78, 0.80, 0.83, 1
+                    Line:
+                        rounded_rectangle: (self.x, self.y, self.width, self.height, dp(9))
+                        width: dp(1)
+
+                ScrollView:
+                    id: result_scroll
+                    do_scroll_x: False
+                    do_scroll_y: True
+                    bar_width: dp(7)
+                    scroll_type: ["bars", "content"]
+
+                    GridLayout:
+                        id: result_container
+                        cols: 1
+                        size_hint_y: None
+                        height: self.minimum_height
+                        spacing: dp(10)
+                        padding: [dp(3), dp(3), dp(8), dp(12)]
+
+                        # AI 识别结果
+                        BoxLayout:
+                            orientation: "vertical"
+                            size_hint_y: None
+                            height: dp(138)
+                            padding: [dp(16), dp(12), dp(16), dp(12)]
+                            spacing: dp(3)
+                            canvas.before:
+                                Color:
+                                    rgba: 1.0, 0.96, 0.96, 1
+                                RoundedRectangle:
+                                    radius: [dp(9)]
+                                    pos: self.pos
+                                    size: self.size
+                                Color:
+                                    rgba: 0.90, 0.70, 0.70, 1
+                                Line:
+                                    rounded_rectangle: (self.x, self.y, self.width, self.height, dp(9))
+                                    width: dp(1)
+
+                            Label:
+                                text: "AI 辅助识别结果"
+                                font_name: "CN"
+                                font_size: "15sp"
+                                bold: True
+                                color: 0.35, 0.37, 0.40, 1
+                                size_hint_y: None
+                                height: dp(25)
+                                halign: "left"
+                                text_size: self.size
+
+                            Label:
+                                id: diagnosis_label
+                                text: "--"
+                                font_name: "CN"
+                                font_size: "28sp"
+                                bold: True
+                                color: 0.75, 0.08, 0.08, 1
+                                halign: "left"
+                                valign: "middle"
+                                text_size: self.size
+
+                        # 模型判断信息
+                        BoxLayout:
+                            orientation: "vertical"
+                            size_hint_y: None
+                            padding: [dp(16), dp(12), dp(16), dp(12)]
+                            spacing: dp(5)
+                            height: diagnosis_detail_label.height + dp(55)
+                            canvas.before:
+                                Color:
+                                    rgba: 0.97, 0.985, 1, 1
+                                RoundedRectangle:
+                                    radius: [dp(9)]
+                                    pos: self.pos
+                                    size: self.size
+                                Color:
+                                    rgba: 0.78, 0.83, 0.89, 1
+                                Line:
+                                    rounded_rectangle: (self.x, self.y, self.width, self.height, dp(9))
+                                    width: dp(1)
+
+                            Label:
+                                text: "模型判断信息"
+                                font_name: "CN"
+                                font_size: "17sp"
+                                bold: True
+                                color: 0.04, 0.35, 0.65, 1
+                                size_hint_y: None
+                                height: dp(30)
+                                halign: "left"
+                                text_size: self.size
+
+                            Label:
+                                id: diagnosis_detail_label
+                                text: "--"
+                                font_name: "CN"
+                                font_size: "15sp"
+                                color: 0.15, 0.17, 0.20, 1
+                                halign: "left"
+                                valign: "top"
+                                text_size: self.width, None
+                                size_hint_y: None
+                                height: self.texture_size[1]
+
+                        # 转化区
+                        BoxLayout:
+                            orientation: "vertical"
+                            size_hint_y: None
+                            padding: [dp(16), dp(12), dp(16), dp(12)]
+                            spacing: dp(4)
+                            height: tz_label.height + dp(52)
+                            canvas.before:
+                                Color:
+                                    rgba: 0.96, 0.99, 0.97, 1
+                                RoundedRectangle:
+                                    radius: [dp(9)]
+                                    pos: self.pos
+                                    size: self.size
+                                Color:
+                                    rgba: 0.70, 0.84, 0.75, 1
+                                Line:
+                                    rounded_rectangle: (self.x, self.y, self.width, self.height, dp(9))
+                                    width: dp(1)
+
+                            Label:
+                                text: "转化区（Transformation Zone）"
+                                font_name: "CN"
+                                font_size: "16sp"
+                                bold: True
+                                color: 0.04, 0.45, 0.25, 1
+                                size_hint_y: None
+                                height: dp(30)
+                                halign: "left"
+                                text_size: self.size
+
+                            Label:
+                                id: tz_label
+                                text: "--"
+                                font_name: "CN"
+                                font_size: "16sp"
+                                color: 0.15, 0.22, 0.18, 1
+                                halign: "left"
+                                valign: "top"
+                                text_size: self.width, None
+                                size_hint_y: None
+                                height: self.texture_size[1]
+
+                        # 影像特征
+                        BoxLayout:
+                            orientation: "vertical"
+                            size_hint_y: None
+                            padding: [dp(16), dp(12), dp(16), dp(12)]
+                            spacing: dp(5)
+                            height: features_label.height + dp(58)
+                            canvas.before:
+                                Color:
+                                    rgba: 1.0, 0.985, 0.94, 1
+                                RoundedRectangle:
+                                    radius: [dp(9)]
+                                    pos: self.pos
+                                    size: self.size
+                                Color:
+                                    rgba: 0.90, 0.82, 0.60, 1
+                                Line:
+                                    rounded_rectangle: (self.x, self.y, self.width, self.height, dp(9))
+                                    width: dp(1)
+
+                            Label:
+                                text: "检测到的影像特征"
+                                font_name: "CN"
+                                font_size: "17sp"
+                                bold: True
+                                color: 0.58, 0.39, 0.02, 1
+                                size_hint_y: None
+                                height: dp(31)
+                                halign: "left"
+                                text_size: self.size
+
+                            Label:
+                                id: features_label
+                                text: "--"
+                                font_name: "CN"
+                                font_size: "16sp"
+                                color: 0.15, 0.16, 0.18, 1
+                                halign: "left"
+                                valign: "top"
+                                text_size: self.width, None
+                                size_hint_y: None
+                                height: self.texture_size[1]
+
+                        # 病灶时钟位
+                        BoxLayout:
+                            orientation: "vertical"
+                            size_hint_y: None
+                            padding: [dp(16), dp(12), dp(16), dp(12)]
+                            spacing: dp(4)
+                            height: clock_label.height + dp(52)
+                            canvas.before:
+                                Color:
+                                    rgba: 0.97, 0.98, 0.99, 1
+                                RoundedRectangle:
+                                    radius: [dp(9)]
+                                    pos: self.pos
+                                    size: self.size
+                                Color:
+                                    rgba: 0.80, 0.83, 0.87, 1
+                                Line:
+                                    rounded_rectangle: (self.x, self.y, self.width, self.height, dp(9))
+                                    width: dp(1)
+
+                            Label:
+                                text: "病灶时钟位"
+                                font_name: "CN"
+                                font_size: "17sp"
+                                bold: True
+                                color: 0.20, 0.34, 0.50, 1
+                                size_hint_y: None
+                                height: dp(30)
+                                halign: "left"
+                                text_size: self.size
+
+                            Label:
+                                id: clock_label
+                                text: "--"
+                                font_name: "CN"
+                                font_size: "16sp"
+                                color: 0.15, 0.17, 0.20, 1
+                                halign: "left"
+                                valign: "top"
+                                text_size: self.width, None
+                                size_hint_y: None
+                                height: self.texture_size[1]
+
+                        # 病灶区域坐标
+                        BoxLayout:
+                            orientation: "vertical"
+                            size_hint_y: None
+                            padding: [dp(16), dp(12), dp(16), dp(12)]
+                            spacing: dp(4)
+                            height: bbox_label.height + dp(52)
+                            canvas.before:
+                                Color:
+                                    rgba: 0.97, 0.98, 1, 1
+                                RoundedRectangle:
+                                    radius: [dp(9)]
+                                    pos: self.pos
+                                    size: self.size
+                                Color:
+                                    rgba: 0.80, 0.84, 0.90, 1
+                                Line:
+                                    rounded_rectangle: (self.x, self.y, self.width, self.height, dp(9))
+                                    width: dp(1)
+
+                            Label:
+                                text: "病灶区域坐标"
+                                font_name: "CN"
+                                font_size: "17sp"
+                                bold: True
+                                color: 0.14, 0.34, 0.57, 1
+                                size_hint_y: None
+                                height: dp(30)
+                                halign: "left"
+                                text_size: self.size
+
+                            Label:
+                                id: bbox_label
+                                text: "--"
+                                font_name: "CN"
+                                font_size: "15sp"
+                                color: 0.18, 0.20, 0.23, 1
+                                halign: "left"
+                                valign: "top"
+                                text_size: self.width, None
+                                size_hint_y: None
+                                height: self.texture_size[1]
+
+                        # 医疗提示
+                        BoxLayout:
+                            size_hint_y: None
+                            height: dp(82)
+                            padding: [dp(14), dp(10), dp(14), dp(10)]
+                            canvas.before:
+                                Color:
+                                    rgba: 0.94, 0.97, 0.99, 1
+                                RoundedRectangle:
+                                    radius: [dp(9)]
+                                    pos: self.pos
+                                    size: self.size
+                                Color:
+                                    rgba: 0.75, 0.82, 0.88, 1
+                                Line:
+                                    rounded_rectangle: (self.x, self.y, self.width, self.height, dp(9))
+                                    width: dp(1)
+
+                            Label:
+                                text: "提示：本系统仅提供 AI 辅助分析，\n最终结果需结合 HPV、TCT、阴道镜及专业医生判断。"
+                                font_name: "CN"
+                                font_size: "13sp"
+                                color: 0.30, 0.35, 0.40, 1
+                                halign: "left"
+                                valign: "middle"
+                                text_size: self.size
+
+                        # 症状信息（右侧列表最底端）
+                        BoxLayout:
+                            orientation: "vertical"
+                            size_hint_y: None
+                            padding: [dp(16), dp(12), dp(16), dp(12)]
+                            spacing: dp(5)
+                            height: symptoms_label.height + dp(58)
+                            canvas.before:
+                                Color:
+                                    rgba: 0.94, 0.97, 1, 1
+                                RoundedRectangle:
+                                    radius: [dp(9)]
+                                    pos: self.pos
+                                    size: self.size
+                                Color:
+                                    rgba: 0.72, 0.82, 0.92, 1
+                                Line:
+                                    rounded_rectangle: (self.x, self.y, self.width, self.height, dp(9))
+                                    width: dp(1)
+
+                            Label:
+                                text: "症状信息"
+                                font_name: "CN"
+                                font_size: "17sp"
+                                bold: True
+                                color: 0.04, 0.35, 0.65, 1
+                                size_hint_y: None
+                                height: dp(30)
+                                halign: "left"
+                                text_size: self.size
+
+                            Label:
+                                id: symptoms_label
+                                text: "等待加载患者症状信息"
+                                font_name: "CN"
+                                font_size: "16sp"
+                                color: 0.15, 0.17, 0.20, 1
+                                halign: "left"
+                                valign: "top"
+                                text_size: self.width, None
+                                size_hint_y: None
+                                height: self.texture_size[1]
+
+        # 底部操作栏
+        BoxLayout:
+            size_hint_y: None
+            height: dp(54)
+            spacing: dp(12)
+
+            Button:
+                text: "返回"
+                font_name: "CN"
+                font_size: "17sp"
+                bold: True
+                size_hint_x: None
+                width: dp(150)
+                background_normal: ""
+                background_down: ""
+                background_color: 0, 0, 0, 0
+                color: 0.15, 0.20, 0.25, 1
+                canvas.before:
+                    Color:
+                        rgba: 0.92, 0.94, 0.96, 1
+                    RoundedRectangle:
+                        radius: [dp(7)]
+                        pos: self.pos
+                        size: self.size
+                canvas.after:
+                    Color:
+                        rgba: 0.75, 0.78, 0.82, 1
+                    Line:
+                        rounded_rectangle: (self.x, self.y, self.width, self.height, dp(7))
+                        width: dp(1)
+                on_press: root.go_back()
+
+            Widget:
+                size_hint_x: 1
+
+            Button:
+                text: "重拍"
+                font_name: "CN"
+                font_size: "17sp"
+                bold: True
+                size_hint_x: None
+                width: dp(150)
+                background_normal: ""
+                background_down: ""
+                background_color: 0, 0, 0, 0
+                color: 1, 1, 1, 1
+                canvas.before:
+                    Color:
+                        rgba: 0.07, 0.39, 0.68, 1
+                    RoundedRectangle:
+                        radius: [dp(7)]
+                        pos: self.pos
+                        size: self.size
+                on_press: root.retake()

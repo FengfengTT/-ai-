@@ -1,0 +1,17 @@
+{
+  "provisional": {
+    "method": "direct",
+    "threshold": 0.0,
+    "selected_on": "full OOF",
+    "nested_estimate": {
+      "coverage": 1.0,
+      "accuracy_decided": 0.7098445595854922,
+      "correct_fraction_all": 0.7098445595854922
+    },
+    "auto_nested_estimate": {
+      "coverage": 1.0,
+      "accuracy_decided": 0.7098445595854922,
+      "correct_fraction_all": 0.7098445595854922
+    }
+  }
+}

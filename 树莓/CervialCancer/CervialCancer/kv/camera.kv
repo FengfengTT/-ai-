@@ -1,0 +1,136 @@
+#:import CNButton widgets.cn_widgets.CNButton
+#:import WindowControls widgets.window_controls.WindowControls
+#:import dp kivy.metrics.dp
+
+#:set BG_COLOR 0.96,0.98,1,1
+#:set CARD_BG 1,1,1,1
+#:set TEXT_COLOR 0.10,0.14,0.19,1
+#:set LINE_COLOR 0.78,0.86,0.94,1
+#:set BTN_COLOR 0.18,0.47,0.72,1
+
+
+<CameraScreen>:
+
+    canvas.before:
+        Color:
+            rgba: BG_COLOR
+
+        Rectangle:
+            pos: self.pos
+            size: self.size
+
+
+    FloatLayout:
+
+
+        # ==================================================
+        # 相机画面
+        # ==================================================
+
+        Image:
+            id: img
+
+            allow_stretch: True
+            keep_ratio: True
+
+            size_hint: 1, 1
+            pos_hint: {"x": 0, "y": 0}
+
+
+        # ==================================================
+        # 摄像头/演示模式状态提示
+        # ==================================================
+
+        Label:
+            id: status_label
+            text: ""
+
+            font_name: "CN"
+            font_size: "14sp"
+
+            size_hint: None, None
+            width: self.texture_size[0] + dp(20)
+            height: dp(30)
+
+            pos_hint: {"x": 0.02, "top": 0.98}
+
+            color: 0.15, 0.15, 0.15, 1
+
+            canvas.before:
+                Color:
+                    rgba: 1, 1, 1, 0.82
+                RoundedRectangle:
+                    radius: [8]
+                    pos: self.pos
+                    size: self.size
+
+
+        # ==================================================
+        # 左下角拍照按钮
+        # ==================================================
+
+        CNButton:
+            text: "拍照"
+
+            font_name: "CN"
+            font_size: "24sp"
+            bold: True
+
+            size_hint: None, None
+
+            width: "150dp"
+            height: "69dp"
+
+            pos_hint: {"x": 0.03, "y": 0.03}
+
+            background_normal: ""
+            background_down: ""
+
+            background_color: 0, 0, 0, 0
+
+            color: 0.12, 0.12, 0.12, 1
+
+
+            # ==================================================
+            # 黄色圆角填充
+            # ==================================================
+
+            canvas.before:
+                Color:
+                    rgba: 1.0, 0.84, 0.0, 1
+                RoundedRectangle:
+                    radius: [8]
+                    pos: self.pos
+                    size: self.size
+
+
+            # ==================================================
+            # 按钮边框
+            # ==================================================
+
+            canvas.after:
+
+                Color:
+                    rgba: 0.72,0.55,0.0,1
+
+                Line:
+                    rounded_rectangle:
+                        self.x, self.y, self.width, self.height, 8
+
+                    width: 1
+
+
+            # ==================================================
+            # 拍照
+            # ==================================================
+
+            on_press:
+                root.capture()
+
+
+        # ==================================================
+        # 右上角窗口控制：缩小 / 全屏 / 退出
+        # ==================================================
+
+        WindowControls:
+
